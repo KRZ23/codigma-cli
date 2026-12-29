@@ -149,7 +149,10 @@
       {/await}
     {/if}
     {#if file?.kind === 'image'}
-      <div class="center"><img src={file.image} alt={file.name} /></div>
+      <div class="center"><img src={file.url} alt={file.name} /></div>
+    {:else if file?.kind === 'pdf'}
+      <!-- el visor de PDF es el del propio webview -->
+      <iframe class="pdf" src={file.url} title={file.name}></iframe>
     {:else if file?.kind === 'loading'}
       <div class="center dim">{$tr('Loading…')}</div>
     {:else if file?.kind === 'unsupported'}
@@ -406,6 +409,12 @@
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
+  }
+
+  .pdf {
+    width: 100%;
+    height: 100%;
+    border: 0;
   }
 
   .dim {

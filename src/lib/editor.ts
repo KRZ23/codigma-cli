@@ -16,7 +16,7 @@ import { detectEol, detectIndent, imageType, languageName, type Eol } from './do
 export type OpenFile = {
   path: string;
   name: string;
-  kind: 'loading' | 'text' | 'image' | 'unsupported';
+  kind: 'loading' | 'text' | 'image' | 'pdf' | 'unsupported';
   /** motivo por el que no se puede mostrar (kind = unsupported) */
   reason: string;
   dirty: boolean;
@@ -24,7 +24,8 @@ export type OpenFile = {
   conflict: '' | 'changed' | 'deleted';
   error: string;
   eol: Eol;
-  image: string;
+  /** URL del blob de una imagen o un PDF */
+  url: string;
 };
 
 type TextFile = { content: string; bom: boolean; version: string };
@@ -117,13 +118,13 @@ export async function openInEditor(path: string): Promise<void> {
     show();
     return;
   }
-  const blank = { reason: '', dirty: false, conflict: '', error: '', eol: '\n', image: '' } as const;
+  const blank = { reason: '', dirty: false, conflict: '', error: '', eol: '\n', url: '' } as const;
   openFiles.update((list) => [...list, { ...blank, path, name: basename(path), kind: 'loading' }]);
   try {
-    const mime = imageType(path);
+    const mime = /\.pdf$/i.test(path) ? 'application/pdf' : imageType(path);
     if (mime) {
       const bytes = await invoke<ArrayBuffer>('read_image', { path });
-      if (find(path)) patch(path, { kind: 'image', image: URL.createObjectURL(new Blob([bytes], { type: mime })) });
+      if (find(path)) patch(path, { kind: mime === 'application/pdf' ? 'pdf' : 'image', url: URL.createObjectURL(new Blob([bytes], { type: mime })) });
       return;
     }
     const file = await invoke<TextFile>('read_file', { path });
@@ -284,7 +285,7 @@ function drop(path: string): void {
   const list = get(openFiles);
   const idx = list.findIndex((f) => f.path === path);
   if (idx < 0) return;
-  if (list[idx].image) URL.revokeObjectURL(list[idx].image);
+  if (list[idx].url) URL.revokeObjectURL(list[idx].url);
   buffers.delete(path);
   if (shown === path) shown = null; // si se reabre, hay que volver a ponerlo en la vista
   const rest = list.filter((f) => f.path !== path);

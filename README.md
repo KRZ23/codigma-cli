@@ -20,7 +20,7 @@ Terminal moderna multiplataforma (Windows + macOS), estilo Warp pero ligera (~5�
 - **Módulos de trabajo**: agrupan en el sidebar los agentes y terminales de un mismo proyecto o tarea, con nombre y color. Se crean con el ícono de capas; clic derecho en una pestaña o agente para moverlo. Lo que abras desde un módulo se queda en él
 - **Avisos del sistema** cuando un agente termina y no lo estás mirando; en Windows, clic en el aviso para ir a la sesión. Se apagan con la campana
 
-- **Editor integrado**: clic en un archivo del explorador para verlo y editarlo junto a la terminal, con pestañas, resaltado de sintaxis y búsqueda. Abre también `.env` e imágenes; los `.md` y `.svg` tienen selector **Vista / Código**. Si otro programa cambia el archivo, se recarga o pregunta qué versión conservar
+- **Editor integrado**: clic en un archivo del explorador para verlo y editarlo junto a la terminal, con pestañas, resaltado de sintaxis y búsqueda. Abre también `.env`, imágenes y PDF (solo lectura); los `.md` y `.svg` tienen selector **Vista / Código**. Si otro programa cambia el archivo, se recarga o pregunta qué versión conservar
 - **En español o en inglés**: usa el idioma del sistema y se cambia en **Ajustes** (ícono de controles del sidebar)
 - **Todo sigue ahí al reabrir**: pestañas, paneles, carpetas y archivos del editor vuelven como estaban, y cada agente retoma su conversación. Los shells se abren de nuevo en su carpeta: un servidor o build en marcha no sobrevive al cierre
 - **Archivados a mano**: clic derecho en una pestaña, panel o agente → *Mover a archivados*. Clic en un archivado para sacarlo de ahí o borrarlo
